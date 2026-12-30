@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Green Cover | Binary Search Tree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">DATA STRUCTURES MINI PROJECT</p>
+      <h1>Urban Green Cover</h1>
+      <p class="subtitle">Managing urban green spaces using a Binary Search Tree</p>
+      <div class="hero-tags"><span>Binary Search Tree</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon">🌳</span><div><p>Total green spaces</p><strong id="spaceCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">🌿</span><div><p>Total green-cover area</p><strong id="totalArea">0 acres</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">🔎</span><div><p>Tree height</p><strong id="treeHeight">0</strong></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">RECORD MANAGEMENT</p><h2>Add a green space</h2></div><span class="pill">BST insertion by ID</span></div>
+      <form id="spaceForm" class="form-grid">
+        <label>Green-space ID<input id="spaceId" type="number" min="1" placeholder="Example: 105" required></label>
+        <label>Green-space name<input id="spaceName" type="text" maxlength="40" placeholder="Example: City Central Park" required></label>
+        <label>Type<select id="spaceType"><option>Park</option><option>Garden</option><option>Urban Forest</option><option>Lake Garden</option><option>Playground</option></select></label>
+        <label>Area (acres)<input id="spaceArea" type="number" min="0.1" step="0.1" placeholder="Example: 12.5" required></label>
+        <button class="primary-btn" type="submit">＋ Add green space</button>
+      </form>
+      <p id="formMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="workspace">
+      <section class="panel tree-panel">
+        <div class="section-heading"><div><p class="eyebrow">DATA STRUCTURE VISUALIZATION</p><h2>Binary Search Tree</h2></div><button id="resetBtn" class="light-btn">Reset sample data</button></div>
+        <p class="hint">Each node represents a green space. Smaller IDs are placed to the left; larger IDs are placed to the right.</p>
+        <div id="treeCanvas" class="tree-canvas"><p class="empty">Add a green space to build the tree.</p></div>
+        <div class="legend"><span><i class="legend-dot"></i> Green-space record</span><span>Left child: smaller ID</span><span>Right child: larger ID</span></div>
+      </section>
+
+      <section class="panel side-panel">
+        <p class="eyebrow">SEARCH & DELETE</p><h2>Find a record</h2>
+        <div class="inline-form"><input id="searchId" type="number" min="1" placeholder="Enter ID"><button id="searchBtn" class="primary-btn">Search</button></div>
+        <div id="searchResult" class="result-box">Search by green-space ID to view its details.</div>
+        <div class="divider"></div>
+        <h2>Delete a record</h2>
+        <div class="inline-form"><input id="deleteId" type="number" min="1" placeholder="Enter ID"><button id="deleteBtn" class="danger-btn">Delete</button></div>
+        <p id="deleteMessage" class="message" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">TREE TRAVERSALS</p><h2>Explore the records</h2></div><span class="pill">Sorted and structured output</span></div>
+      <div class="traversal-grid">
+        <article class="traversal-card"><h3>Inorder (LNR)</h3><p>Left → Node → Right</p><div id="inorder" class="traversal-output">—</div></article>
+        <article class="traversal-card"><h3>Preorder (NLR)</h3><p>Node → Left → Right</p><div id="preorder" class="traversal-output">—</div></article>
+        <article class="traversal-card"><h3>Postorder (LRN)</h3><p>Left → Right → Node</p><div id="postorder" class="traversal-output">—</div></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">GREEN SPACE DIRECTORY</p><h2>All records</h2></div><span class="pill" id="recordPill">0 records</span></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Area (acres)</th></tr></thead><tbody id="recordsBody"><tr><td colspan="4" class="empty-cell">No records available.</td></tr></tbody></table></div>
+    </section>
+
+    <footer>Urban Green Cover Management · Binary Search Tree Demonstration</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
